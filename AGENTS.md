@@ -6,7 +6,7 @@ This repository is a documentation site built and hosted on [Documentation.AI](h
 
 ## Tools for AI agents
 
-- **Authoring MCP Server**: `https://api.documentation.ai/mcp`. It reads, edits and publishes this project: pages, `documentation.json`, media, branches, banners and deployments. Add it to your AI tool and sign in once in the browser; the same screen creates an account. Its `get_component_reference` and `get_config_reference` tools return the current syntax for components and for `documentation.json`.
+- **Authoring MCP Server**: `https://api.documentation.ai/mcp`. It reads, edits and publishes this project: pages, `documentation.json`, media, branches, banners and deployments. Add it to your AI tool and sign in once in the browser; the same screen creates an account. Its `get_component_reference` and `get_config_reference` tools return the current syntax for components and for `documentation.json`. Every tool is listed at `https://documentation.ai/docs/ai/authoring-mcp-server.md`.
 - **Documentation.AI docs**: the Reader MCP Server `https://documentation.ai/docs/_mcp` searches and reads the platform's documentation. The page index is `https://documentation.ai/docs/llms.txt`, and any docs page is available as Markdown by adding `.md` to its address.
 - **Connecting an AI tool for the first time**: follow `https://documentation.ai/docs/setup.md`.
 
@@ -108,9 +108,20 @@ The `page-actions` values are `copy` (Copy page), `view` (View as Markdown), `cl
 
 Banners and Linting are not in `documentation.json`: banners are set in the dashboard or with the Authoring MCP Server's banner tools, and Linting is turned on in the dashboard. For every key and value, call `get_config_reference` or read `https://documentation.ai/docs/customize/site-configuration.md`.
 
+## Bringing in existing docs
+
+To move docs from another platform into this project, use one of two ways. Both copy pages word for word, rebuild the sidebar, keep page addresses (with redirects where one changes), move images into the media library, and change the live site only when the result is merged.
+
+- **In the dashboard**: **Migrate your existing docs** takes a link to the docs, a GitHub or GitLab repository, or a ZIP, and the AI Agent brings them in.
+- **From Claude Code or Codex**: install the migrator plugin, then describe the migration. It stops at each decision for the person to choose.
+  - Claude Code: `/plugin marketplace add documentation-ai/documentation-ai-migration-skills`, then `/plugin install documentation-ai-migration@documentation-ai-migration`.
+  - Codex: `codex plugin marketplace add documentation-ai/documentation-ai-migration-skills`, then `codex plugin add documentation-ai-migration@documentation-ai-migration`.
+
+Supported: Mintlify, GitBook, ReadMe, Document360, Docusaurus, Nextra, Fern, and any other live site or Markdown folder. Migrate only a site the person owns or has permission to copy. See the [migration overview](https://documentation.ai/docs/migrations/overview.md), the [install steps](https://documentation.ai/docs/migrations/install.md) and the [migration checklist](https://documentation.ai/docs/migrations/migration-checklist.md).
+
 ## What Documentation.AI does
 
-Each feature links to its docs page as Markdown. Read the page before you use a feature.
+Each feature links to its docs page as Markdown. Read the page before you use a feature. To start, read the [introduction](https://documentation.ai/docs/getting-started/introduction.md), the [core concepts](https://documentation.ai/docs/getting-started/core-concepts.md) and the [quickstart](https://documentation.ai/docs/getting-started/quickstart.md).
 
 - **Write and publish**: the [Web Editor](https://documentation.ai/docs/write-and-publish/web-editor.md) with [real-time collaboration](https://documentation.ai/docs/write-and-publish/collaboration.md), the [Code Editor](https://documentation.ai/docs/write-and-publish/code-editor.md) workflow through Git, [reusable snippets](https://documentation.ai/docs/write-and-publish/snippets.md), [branches and previews](https://documentation.ai/docs/write-and-publish/branches-and-previews.md), [review and approval](https://documentation.ai/docs/write-and-publish/review-and-approval-workflow.md), [Linting](https://documentation.ai/docs/write-and-publish/linting.md), the [media library](https://documentation.ai/docs/write-and-publish/media-library.md), [PDF export](https://documentation.ai/docs/write-and-publish/pdf-export.md), [team roles](https://documentation.ai/docs/account-and-billing/team-management.md) and [audit logs](https://documentation.ai/docs/account-and-billing/audit-logs.md).
 - **Organize**: [products, versions and languages](https://documentation.ai/docs/organize/dimensions.md), [localization](https://documentation.ai/docs/organize/localization.md), [views](https://documentation.ai/docs/organize/views.md), [groups](https://documentation.ai/docs/organize/groups.md) and [pages](https://documentation.ai/docs/organize/pages.md).
@@ -122,7 +133,7 @@ Each feature links to its docs page as Markdown. Read the page before you use a 
 - **Embedded docs**: [docs and the AI Assistant inside your product](https://documentation.ai/docs/embedded-docs/overview.md).
 - **Integrations**: [GitHub](https://documentation.ai/docs/integrations/github.md), [GitLab](https://documentation.ai/docs/integrations/gitlab.md), [monorepos](https://documentation.ai/docs/integrations/monorepo.md), [deployment webhooks](https://documentation.ai/docs/integrations/deployment-webhooks.md), and [analytics and support tools](https://documentation.ai/docs/integrations/overview.md).
 - **Analytics**: [how readers and AI agents use your docs](https://documentation.ai/docs/analytics/overview.md).
-- **Migrations**: [moving docs from Mintlify, GitBook, ReadMe, Document360, Docusaurus, Nextra, Fern and other platforms](https://documentation.ai/docs/migrations/overview.md).
+- **Migrations**: see Bringing in existing docs above.
 - **REST API**: [read and update pages, manage media, publish and pull analytics from scripts and CI](https://documentation.ai/docs/api-reference/overview.md).
 
 ## Rules for AI agents working here
