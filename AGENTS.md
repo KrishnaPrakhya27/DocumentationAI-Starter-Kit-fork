@@ -4,12 +4,13 @@
 
 This repository is a documentation site built and hosted on [Documentation.AI](https://documentation.ai). This file is for AI agents working on it, such as Claude Code, Codex, Cursor and GitHub Copilot.
 
-## Read the AI agent guide first
+## Read the Agents Guide first
 
-Documentation.AI keeps an AI agent guide on one page, updated whenever the platform changes: every component and its attributes, every `documentation.json` setting, every feature, and how to bring in existing docs. Before your first task here, read it:
+Documentation.AI keeps an Agents Guide on one page, updated whenever the platform changes: which tools to use, every component and its attributes, every `documentation.json` setting, every feature, and how to bring in existing docs. Before your first task here, read it:
 
-- `https://documentation.ai/docs/write-and-publish/ai-agent-guide.md`, with a web fetch or `curl -sL https://documentation.ai/docs/write-and-publish/ai-agent-guide.md`
-- With the Authoring MCP Server connected (`https://api.documentation.ai/mcp`), `get_component_reference` and `get_config_reference` return the current syntax.
+- `https://documentation.ai/docs/write-and-publish/agents-guide.md`, with a web fetch or `curl -sL https://documentation.ai/docs/write-and-publish/agents-guide.md`
+- With the Authoring MCP Server connected (`https://api.documentation.ai/mcp`), use it directly: `get_component_reference` and `get_config_reference` return the current syntax.
+- Without it, edit the files here and push them with Git, and use the REST API (`https://api.documentationai.app/api/v1`, with an API key the person gives you) for what Git can't do, such as adding images. The Agents Guide explains both.
 
 Where this file and the guide differ, the guide wins. If you cannot reach them, follow the essentials below, and never use another documentation platform's component or setting names: they do nothing here.
 
@@ -28,20 +29,23 @@ Where this file and the guide differ, the guide wins. If you cannot reach them, 
 }
 ```
 
-- `page-actions` takes values such as `copy` (Copy page) and `claude` (Open in Claude); the AI agent guide lists them all.
-- Images, videos and files are never committed. They go in the project's media library, and pages use their CDN addresses.
-- Changes go live when they are published in the Web Editor, published with the Authoring MCP Server's `publish` tool, or pushed to the Live branch when Git is connected.
+- `page-actions` takes values such as `copy` (Copy page) and `claude` (Open in Claude); the Agents Guide lists them all.
+- Pages are published from this repository, but images, videos and other media files are not: put them in the project's media library and use the address it gives each file.
+- Changes go live when they are published in the Web Editor, published with the Authoring MCP Server's `publish` tool, or pushed to the Live branch with Git or the REST API.
 
 ## Rules for AI agents working here
 
-- Read a page before you change it, and keep its frontmatter.
-- Add every new page to `navigation`.
-- When you rename or move a page in Git, change its path in `navigation`, update the links to it, and add a redirect from its old address. The Web Editor does this for you.
-- Keep `documentation.json` valid JSON, and check a setting with `get_config_reference` or the AI agent guide before you add it.
-- Don't commit images, videos or files.
-- Don't edit `auth` in `documentation.json`.
-- Never add this file to `navigation`.
-- Follow Terminology, Style preferences and Content boundaries below. While Terminology or Content boundaries say "Not filled in yet", offer to fill them in with the person, and never invent them.
+Each rule says what to do and why. The Agents Guide explains each one in full.
+
+- **Read a page before you change it, and keep its frontmatter.** It holds the title, description and SEO settings, and a teammate may have changed the page since you last read it.
+- **Add every new page to `navigation`.** A page that isn't there is never published, and search and llms.txt leave it out.
+- **When you rename or move a page, keep its old address working.** Change its path in `navigation`, update the links to it, and add a redirect from the old address in `redirects`. The Authoring MCP Server's `move_page` does all three.
+- **Keep `documentation.json` valid JSON.** If it can't be read, the deployment stops. Check a setting with `get_config_reference`, the Agents Guide or the schema at `https://dashboard.documentation.ai/documentation.json` before you add it.
+- **Put images, videos and files in the media library, not in this repository.** Pages, snippets, OpenAPI specs and `documentation.json` are committed here as usual, but media files committed here aren't published, so a page that points to one shows a broken image.
+- **Never write an API key into a file.** Anyone who can read this repository could use it. Keep it in an environment variable.
+- **Don't change `auth` in `documentation.json`.** Who can read the site is set in the dashboard under Settings › Access Control, and every deployment replaces `auth` with that setting.
+- **Never add this file to `navigation`.** It's for AI agents, not readers, and every file in `navigation` becomes a page on the site.
+- **Follow Terminology, Style preferences and Content boundaries below.** They are the team's rules. While Terminology or Content boundaries say "Not filled in yet", offer to fill them in with the person, and never invent them.
 
 ## Terminology
 
