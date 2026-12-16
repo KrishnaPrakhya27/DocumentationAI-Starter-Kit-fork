@@ -17,7 +17,7 @@ Where this file and the guide differ, the guide wins. If you can't reach them, f
 ## Essentials
 
 - Pages are `.mdx` files with YAML frontmatter, which needs a `title`. Add a `description` too. Don't add an H1: start sections at `##`.
-- `documentation.json` at the root holds navigation, branding, and settings. A deployment publishes a page only when its path is in `navigation`, written without `.mdx`. It never publishes any other file, this one included.
+- `documentation.json` at the root holds navigation, branding, and settings. A deployment publishes a page only when its path is in `navigation`, written without `.mdx`. It never publishes any other file, so this one stays unpublished unless the team adds it to `navigation`.
 - Components include Callout (with a `kind` such as info, tip, alert, or danger), Card, Columns, Tabs and Tab, Steps and Step, Expandable and ExpandableGroup, CodeGroup, Image, Video, Icon, Tooltip, ParamField, ResponseField, Update, and Board. Attributes are kebab-case, with string values in double quotes. Never self-close a container component.
 - Keys with a colon, such as `llms-txt:enabled`, `llms-full-txt:enabled`, `skill-md:enabled`, and `ai-assistant:enabled`, are single keys. Write them exactly as shown, never as nested objects:
 
@@ -44,7 +44,6 @@ Each rule says what to do and why. The Agents Guide explains each one in full.
 - **Put images, videos, and files in the media library, not in this repository.** Pages, snippets, OpenAPI specs, and `documentation.json` live in this repository as usual, but a deployment never publishes media files committed here, so a page that points to one shows a broken image.
 - **Never write an API key into a file.** Anyone who can read this repository could use it. Keep it in an environment variable.
 - **Don't change `auth` in `documentation.json`.** The dashboard's Settings › Access Control sets who can read the site, and every deployment replaces `auth` with that setting.
-- **Never add this file to `navigation`.** It's for AI agents, not readers, and every file in `navigation` becomes a page on the site.
 - **Follow Terminology, Style preferences, and Content boundaries below.** They're the team's rules. While Terminology or Content boundaries say "Not filled in yet," offer to fill them in with the person, and never invent them.
 
 ## Terminology
